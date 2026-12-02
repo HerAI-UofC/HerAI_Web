@@ -1,5 +1,5 @@
 import "./App.css";
-import { HashRouter as Router, Route, Routes } from "react-router-dom";
+import { BrowserRouter as Router, Navigate, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar.js";
 import Footer from "./components/Footer/Footer.js";
 import Home from "./pages/Home";
@@ -8,7 +8,6 @@ import Contact from "./pages/Contact";
 import Login from "./pages/Login";
 import GetStarted from "./pages/getStarted";
 import Questions from "./pages/Questions";
-import Events from "./pages/Events.js";
 import Event from "./pages/Event.js";
 import StudyPlan from "./pages/studyPlan.js";
 import EventsRevamp from "./pages/EventsRevamp.js";
@@ -25,7 +24,7 @@ function App() {
                 <Route path="/" exact Component={Home} />
                 <Route path="/about" Component={About} />
                 <Route path="/contact" Component={Contact} />
-                <Route path="/events" Component={Events} />
+                <Route path="/events" Component={EventsRevamp} />
                 <Route path="/workshops" Component={Workshops} /> 
                 <Route path="/login" Component={Login} />
                 <Route path="/events/:eventTitle" Component={Event} />
@@ -33,7 +32,7 @@ function App() {
                 <Route path="/getStarted" Component={GetStarted} />
                 <Route path="/studyPlan" Component={StudyPlan} />
                 <Route path="/Questions" Component={Questions} />
-                <Route path="/EventsRevamp" Component={EventsRevamp} />
+                <Route path="/EventsRevamp" element={<Navigate to="/events" replace />} />
 
             </Routes>
             <Footer />

@@ -246,7 +246,9 @@ function BiasSeries() {
               Have a story to share? Whether it’s a big achievement or a small moment, your
               experience can inspire another woman in AI.
             </p>
-            <PillButton light>Share Your Story</PillButton>
+            <a href="https://forms.gle/vA2YxXxbNUvRh45e8" className="ms-pill ms-pill--light" target="_blank" rel="noopener noreferrer">
+              Share Your Story
+            </a>
           </div>
           <p className="ms-handwritten ms-share-note">
             Real Stories

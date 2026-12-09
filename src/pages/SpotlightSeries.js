@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/spotlightSeries.css';
 import edith from '../img/spotlight-members/edith-law.png';
+import edithPublicationsArt from '../img/spotlight-members/edith-law-publications-art.jpeg';
 
 // Members are also used by the story pages (SpotlightStory.js), via findMemberBySlug.
 //
@@ -40,31 +41,36 @@ export function findMemberBySlug(slug) {
   return members.find((member) => member.slug === slug);
 }
 
+// Trailblazer story cards. `to` is the story page the card links to.
 const stories = [
   {
-    tag: 'Workshops',
-    title: 'Finding confidence through hands-on ML',
-    excerpt: 'My first workshop showed me I am capable of more than I thought.',
-    byline: 'By Member Name',
-    date: 'Nov 12, 2025',
-    image: '/images/stories/story-one.jpg',
+    tag: 'AI Spotlight',
+    title: 'What if AI was designed around human values?',
+    excerpt:
+      "Dr. Edith Law's research at the University of Waterloo puts people at the centre of AI, from learning from human disagreement to tools for newcomers to Canada.",
+    byline: 'By Fatema Chowdhury and Brittney Ha',
+    date: 'Dec 9, 2026',
+    image: edithPublicationsArt, // line drawing cropped from magazine page 3 (Publications)
+    imageFit: 'contain',
+    imageBackground: '#cba8a4',
+    to: '/spotlight/edith-law',
   },
-  {
+ {
     tag: 'Industry',
     title: 'From networking night to first co-op',
     excerpt: 'One conversation at a HerAI event changed the direction of my career.',
-    byline: 'By Member Name',
-    date: 'Oct 3, 2025',
-    image: '/images/stories/story-two.jpg',
+    byline: 'Coming Soon',
+    date: '',
+    image: '',
   },
   {
     tag: 'Community',
     title: 'More than a club',
     excerpt: 'I didn’t just find a club. I found a community.',
-    byline: 'By Member Name',
-    date: 'Sep 20, 2025',
-    image: '/images/stories/story-three.jpg',
-  },
+    byline: 'Coming Soon',
+    date: '',
+    image: '',
+  }
 ];
 
 export function Arrow({ direction = 'right' }) {
@@ -279,20 +285,26 @@ function SpotlightSeries() {
         <div className="ms-story-grid">
           {stories.map((story) => (
             <article key={story.title} className="ms-story">
-              <div className="ms-story-img">
-                <img src={story.image} alt="" />
+              <div className="ms-story-img" style={{ background: story.imageBackground }}>
+                <img
+                  src={story.image}
+                  alt=""
+                  style={{ objectFit: story.imageFit, objectPosition: story.imagePosition }}
+                />
                 <span className="ms-tag">{story.tag}</span>
               </div>
               <div className="ms-story-body">
-                <h3 className="ms-display ms-story-title">{story.title}</h3>
+                <h3 className="ms-display ms-story-title">
+                  <Link to={story.to}>{story.title}</Link>
+                </h3>
                 <p className="ms-story-excerpt">{story.excerpt}</p>
                 <div className="ms-story-foot">
                   <p>
                     {story.byline} <span>·</span> {story.date}
                   </p>
-                  <a href="#" aria-label={`Read ${story.title}`} className="ms-story-link">
+                  <Link to={story.to} aria-label={`Read ${story.title}`} className="ms-story-link">
                     <Arrow />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </article>

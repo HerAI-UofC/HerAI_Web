@@ -1,0 +1,279 @@
+/* Individual spotlight story page. */
+
+.ss {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 120px 24px 96px;
+}
+
+.ss--missing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  min-height: 60vh;
+}
+
+.ss-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 40px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ms-accent) !important;
+  transition: color 0.2s ease;
+}
+
+.ss-back .ms-arrow-icon {
+  transition: transform 0.2s ease;
+}
+
+.ss-back:hover .ms-arrow-icon {
+  transform: translateX(-3px);
+}
+
+.ss-back:hover {
+  color: var(--ms-accent-dark) !important;
+}
+
+.ss-head {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.ss-photo {
+  width: 180px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ms-hero-bg);
+  flex-shrink: 0;
+}
+
+.ss-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ss-name {
+  margin-top: 14px;
+  font-size: 40px;
+  line-height: 1.05;
+}
+
+.ss-meta {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ms-muted);
+}
+
+.ss-byline {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ms-accent-dark);
+}
+
+.ss-byline time {
+  font-weight: 400;
+  color: var(--ms-muted);
+}
+
+.ss-body .ss-lead {
+  font-family: 'Signika', Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ms-accent-dark);
+}
+
+/* Extra breathing room when a lead starts a new section partway through a post */
+.ss-body .ss-lead:not(:first-child) {
+  margin-top: 2.2em;
+}
+
+/* Wider than the 760px text column so a two-page spread stays readable */
+.ss-magazine {
+  position: relative;
+  left: 50%;
+  width: min(1100px, calc(100vw - 48px));
+  transform: translateX(-50%);
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--ms-line);
+}
+
+/* Phones: pages stack one per row */
+.ss-spread {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.ss-spread img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(43, 34, 34, 0.12);
+}
+
+/* Closing text that sits beside a lone last page */
+.ss-body.ss-spread-text {
+  margin-top: 0;
+  padding: 32px 28px;
+  border-radius: 8px;
+  background: var(--ms-hero-bg);
+}
+
+/* Contact lines in the Connect panel, styled like the header byline */
+.ss-body .ss-contacts {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.8;
+  color: var(--ms-accent-dark);
+}
+
+/* Tablet and up: two pages side by side, meeting at the spine */
+@media (min-width: 768px) {
+  .ss-spread {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 32px;
+    box-shadow: 0 12px 40px rgba(43, 34, 34, 0.16);
+    border-radius: 8px;
+  }
+
+  .ss-spread img {
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .ss-spread a:first-child img { border-radius: 8px 0 0 8px; }
+  .ss-spread a:last-child img { border-radius: 0 8px 8px 0; }
+
+  .ss-body.ss-spread-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* A last page on its own stays page-sized and centred */
+  .ss-spread a:only-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 50%;
+  }
+
+  .ss-spread:has(> a:only-child) { box-shadow: none; }
+
+  .ss-spread a:only-child img {
+    border-radius: 8px;
+    box-shadow: 0 12px 40px rgba(43, 34, 34, 0.16);
+  }
+}
+
+.ss-body {
+  margin-top: 48px;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* Blog-post elements (Tailwind's reset strips the defaults, so restore them here) */
+.ss-body > * + * {
+  margin-top: 1.2em;
+}
+
+.ss-body h2,
+.ss-body h3 {
+  font-family: 'Signika', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ms-ink);
+}
+
+.ss-body h2 {
+  margin-top: 2em;
+  font-size: 28px;
+}
+
+.ss-body h3 {
+  margin-top: 1.6em;
+  font-size: 21px;
+}
+
+.ss-body blockquote {
+  margin-block: 1.8em;
+  padding-left: 20px;
+  border-left: 2px solid var(--ms-accent);
+  font-family: 'Signika', Georgia, serif;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--ms-accent-dark);
+}
+
+.ss-body ul,
+.ss-body ol {
+  padding-left: 1.4em;
+}
+
+.ss-body ul { list-style: disc; }
+.ss-body ol { list-style: decimal; }
+
+.ss-body li + li {
+  margin-top: 0.4em;
+}
+
+.ss-body a {
+  color: var(--ms-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ss-body a:hover {
+  color: var(--ms-accent-dark);
+}
+
+.ss-body strong { font-weight: 700; }
+.ss-body em { font-style: italic; }
+
+.ss-body figure {
+  margin-block: 2em;
+}
+
+.ss-body figure img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.ss-body figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ms-muted);
+}
+
+.ss-pending {
+  color: var(--ms-muted);
+  font-style: italic;
+}
+
+@media (min-width: 768px) {
+  .ss-head {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .ss-photo {
+    width: 220px;
+  }
+
+  .ss-name {
+    font-size: 56px;
+  }
+}

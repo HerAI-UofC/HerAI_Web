@@ -1,10 +1,61 @@
 {
-    "youatucal":{ 
-    "title": "You at UCalgary Event",
-    "date": "April 2025",
-    "description": "An event to welcome incoming University of Calgary students and introduce them to HerAI to inspire students to join our club and help our initiative.",
-    "slides": null
-        },
+    "HalloweenWorkshopFall2026":{
+        "title": "HerAI - Tricks & Terminals",
+        "date": "October 2026",
+        "description": "A Halloween-themed virtual escape room where every key is found with Linux commands, and every mystery solved reveals the ghost in the shell.",
+        "slides": [
+            {
+                "src": "/events-imgs/halloweenf26-1.JPG",
+                "alt":  "img1"
+            },
+            {
+                "src": "/events-imgs/halloweenf26-2.JPG",
+                "alt":  "img2"
+            },
+            {
+                "src": "/events-imgs/halloweenf26-3.jpg",
+                "alt":  "img3"
+            },
+            {
+                "src": "/events-imgs/halloweenf26-4.jpg",
+                "alt":  "img4"
+            }
+        ]
+    },
+
+    "AICandHerAINetworkingNight2026":{
+        "title": "AI Panel & Networking Night 2026",
+        "date": "March 2026",
+        "description": "A collaboration between HerAI and AIC! Panelists across energy, consulting, finance, and tech share how AI is transforming their fields and shaping the future.",
+        "slides": [
+            {
+                "src": "/events-imgs/ainetworkingnight1.jpg",
+                "alt":  "img1"
+            },
+            {
+                "src": "/events-imgs/ainetworkingnight2.jpg",
+                "alt":  "img2"
+            }
+
+        ]
+    },
+
+    "hertechconnect":{
+        "title": "HER Tech Connect 2025",
+        "date": "October 2025",
+        "description": "An event catered to women in tech who are looking to network, learn more about the tech industry, and transform their lives.",
+        "slides": [
+            {
+                "src": "/events-imgs/hertechconnect1.jpg",
+                "alt":  "img1"
+            },
+            {
+                "src": "/events-imgs/hertechconnect2.JPG",
+                "alt":  "img2"
+            }
+        ]
+    },
+
     "blacktie": {
     "title": "Black Tie Networking Night",
     "date" : "May 2025",
@@ -23,43 +74,8 @@
             "alt":"img3"
         }
         ]
-},
-    
-    
-    "hertechconnect":{
-        "title": "HerTech Connect",
-        "date": "October 2025",
-        "description": "An event catered to women in tech who are looking to network, learn more about the tech industry, and transform their lives.",
-        "slides": [
-            {
-                "src": "/events-imgs/hertechconnect1.jpg",
-                "alt":  "img1"
-            },
-            {
-                "src": "/events-imgs/hertechconnect2.JPG",
-                "alt":  "img2"
-            }
-
-        ]
-
-    },
-
-    "AICandHerAINetworkingNight2026":{
-        "title": "AI Panel & Networking Night 2026",
-        "date": "March 2026",
-        "description": "A collaboration between HerAI and AIC! Panelists across energy, consulting, finance, and tech share how AI is transforming their fields and shaping the future.",
-        "slides": [
-            {
-                "src": "/events-imgs/ainetworkingnight1.jpg",
-                "alt":  "img1"
-            },
-            {
-                "src": "/events-imgs/ainetworkingnight2.jpg",
-                "alt":  "img2"
-            }
-
-        ]
     }
+
 
 
 }

@@ -15,7 +15,6 @@ import daad from "../img/about-daad.jpg";
 import hira from "../img/about-hira.jpg";
 import zainab from "../img/about-zainab.jpg";
 import ramsha from "../img/about-ramsha.png";
-import kseniia from "../img/about-kseniia.jpg";
 import hamnah from "../img/hamnah.webp";
 import shriya from "../img/shriya.webp";
 import yumiko from "../img/yumiko.webp";
@@ -27,6 +26,8 @@ import areba from "../img/areba.webp";
 import aishbah from "../img/aishbah-arif.webp";
 import northstar from "../img/northstar-background.png";
 import maidah from "../img/Maidah.webp";
+import alishakhattak from "../img/alisha-khattak.jpeg";
+import alishamalik from "../img/alisha-malik.webp";
 
 const teamMembers = [
   {
@@ -53,6 +54,13 @@ const teamMembers = [
     team: "Internal",
     members: 
     [
+     {
+        name: "Alisha Malik",
+        role: "VP Internal",
+        bio: "4th Year Computer Science",
+        linkedin: "https://ca.linkedin.com/in/alisha--malik",
+        img: alishamalik
+      },
       {
         name: "Yumiko Banh",  
         role: "Jr. VP Internal", 
@@ -67,11 +75,10 @@ const teamMembers = [
     members:
     [
       {
-        name: "Kseniia Belousova",
-        role: "VP External",
-        bio: "2nd Year Business Technology Management",
-        linkedin: "https://www.linkedin.com/in/kseniia-belousova/",
-        img: kseniia
+        name: "Currently Recruiting!",
+        role: "N/A",
+        bio: "N/A",
+        img: blank
       }
     ]
   },
@@ -177,6 +184,14 @@ const teamMembers = [
         github: "https://github.com/ZainabSaeed06",
         img: zainab
       },
+       {
+        name: "Alisha Khattak",
+        role: "Jr. VP Technology",
+        bio: "2nd Year Computer Science",
+        linkedin: "https://www.linkedin.com/in/alisha-k-ba3556416",
+        github: "https://github.com/Alisha1114",
+        img: alishakhattak
+     },
       {
         name: "Ramsha Oad",
         role: "Jr. VP Technology",

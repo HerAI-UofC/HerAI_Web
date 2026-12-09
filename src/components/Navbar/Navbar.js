@@ -78,7 +78,7 @@ const Navbar = () => {
                     Events
                 </NavLink>
 
-                <NavLink className={"link"} to="/BiasSeries">
+                <NavLink className={"link"} to="/SpotlightSeries">
                     Spotlight
                 </NavLink>
 

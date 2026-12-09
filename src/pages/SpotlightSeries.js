@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import '../styles/biasSeries.css';
+import '../styles/spotlightSeries.css';
 import edith from '../img/spotlight-members/edith-law.png';
 
 const members = [
@@ -80,7 +80,7 @@ function PillButton({ children, light = false, href = '#' }) {
   );
 }
 
-function BiasSeries() {
+function SpotlightSeries() {
   const [active, setActive] = useState(Math.floor(members.length / 2));
   const current = members[active];
 
@@ -274,4 +274,4 @@ function BiasSeries() {
   );
 }
 
-export default BiasSeries;
+export default SpotlightSeries;

@@ -1,27 +1,32 @@
 import { useState } from 'react';
 import '../styles/biasSeries.css';
+import edith from '../img/spotlight-members/edith-law.png';
 
 const members = [
+  // ----- TEMPLATE ------
+  // {
+  //   name: 'Individual One',
+  //   focus: 'Computer Vision',
+  //   school: 'University of Calgary',
+  //   image: '/img/...',
+  // },
   {
-    name: 'Individual One',
-    focus: 'Computer Vision',
-    school: 'University of Calgary',
-    image: '/images/members/member-one.jpg',
-    quote: 'Learning to build models taught me that curiosity is a skill you can practice.',
+    name: 'Coming soon in January 2027',
+    focus: '',
+    school: '',
+    image: '',
   },
   {
-    name: 'Individual Two',
-    focus: 'Data Science',
-    school: 'University of Calgary',
-    image: '/images/members/member-four.jpg',
-    quote: 'There is real power in learning alongside women who understand the journey.',
+    name: 'Dr. Edith Law',
+    focus: 'Human-AI Interaction',
+    school: 'University of Waterloo',
+    image: edith,
   },
   {
-    name: 'Individual Three',
-    focus: 'AI Ethics',
-    school: 'University of Calgary',
-    image: '/images/members/member-five.jpg',
-    quote: 'Building responsibly is something we practice together.',
+    name: 'Coming soon in February 2027',
+    focus: '',
+    school: '',
+    image: '',
   },
 ];
 
@@ -79,6 +84,13 @@ function BiasSeries() {
   const [active, setActive] = useState(Math.floor(members.length / 2));
   const current = members[active];
 
+  // Rotate carousel so active member goes to center
+  const centerSlot = Math.floor(members.length / 2);
+  const visible = members.map((_, slot) => {
+    const index = (active - centerSlot + slot + members.length) % members.length;
+    return { member: members[index], index };
+  });
+
   const move = (amount) => {
     setActive((index) => (index + amount + members.length) % members.length);
   };
@@ -106,7 +118,7 @@ function BiasSeries() {
 
         <div className="ms-stage">
           <div className={`ms-row ms-row--${members.length}`}>
-            {members.map((member, index) => {
+            {visible.map(({member, index}) => {
               const isActive = index === active;
               return (
                 <button
@@ -165,8 +177,7 @@ function BiasSeries() {
             <p className="ms-info-meta">
               {current.focus} · {current.school}
             </p>
-            <p className="ms-info-quote">{current.quote}</p>
-            <PillButton>Read {current.name.split(' ')[0]}’s Story</PillButton>
+            <PillButton>Read Her Story</PillButton>
           </div>
         </div>
 

@@ -15,12 +15,22 @@
 }
 
 .ss-back {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 40px;
   font-size: 12px;
   font-weight: 600;
   color: var(--ms-accent) !important;
   transition: color 0.2s ease;
+}
+
+.ss-back .ms-arrow-icon {
+  transition: transform 0.2s ease;
+}
+
+.ss-back:hover .ms-arrow-icon {
+  transform: translateX(-3px);
 }
 
 .ss-back:hover {

@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import '../styles/spotlightSeries.css';
 import '../styles/spotlightStory.css';
-import { findMemberBySlug, ShareYourStory } from './SpotlightSeries';
+import { Arrow, findMemberBySlug, ShareYourStory } from './SpotlightSeries';
 import edithPost1 from '../img/spotlight-members/edith-law-post-1.jpeg';
 import edithPost2 from '../img/spotlight-members/edith-law-post-2.jpeg';
 import edithPost3 from '../img/spotlight-members/edith-law-post-3.jpeg';
@@ -126,7 +126,8 @@ function SpotlightStory() {
     <div className="ms">
       <article className="ss">
         <Link to="/SpotlightSeries" className="ss-back">
-          ← Spotlight Series
+          <Arrow direction="left" />
+          Spotlight Series
         </Link>
 
         <header className="ss-head">

@@ -67,7 +67,7 @@ const stories = [
   },
 ];
 
-function Arrow({ direction = 'right' }) {
+export function Arrow({ direction = 'right' }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" className="ms-arrow-icon" fill="none">
       <path

@@ -1,15 +1,20 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import '../styles/spotlightSeries.css';
 import edith from '../img/spotlight-members/edith-law.png';
 
-const members = [
-  // ----- TEMPLATE ------
-  // {
-  //   name: 'Individual One',
-  //   focus: 'Computer Vision',
-  //   school: 'University of Calgary',
-  //   image: '/img/...',
-  // },
+// Members are also used by the story pages (SpotlightStory.js), via findMemberBySlug.
+//
+// ----- TEMPLATE ------
+// {
+//   slug: 'first-last',            // URL: /#/spotlight/first-last (leave out for "coming soon" entries)
+//   name: 'Dr. First Last',
+//   focus: 'Computer Vision',
+//   school: 'University of Calgary',
+//   image: importedImage,
+// },
+// Her story itself is written in SpotlightStory.js under the same slug.
+export const members = [
   {
     name: 'Coming soon in January 2027',
     focus: '',
@@ -17,6 +22,7 @@ const members = [
     image: '',
   },
   {
+    slug: 'edith-law',
     name: 'Dr. Edith Law',
     focus: 'Human-AI Interaction',
     school: 'University of Waterloo',
@@ -29,6 +35,10 @@ const members = [
     image: '',
   },
 ];
+
+export function findMemberBySlug(slug) {
+  return members.find((member) => member.slug === slug);
+}
 
 const stories = [
   {
@@ -71,12 +81,57 @@ function Arrow({ direction = 'right' }) {
   );
 }
 
-function PillButton({ children, light = false, href = '#' }) {
+function PillButton({ children, light = false, href = '#', to }) {
+  const className = `ms-pill ${light ? 'ms-pill--light' : ''}`;
+  if (to) {
+    return (
+      <Link to={to} className={className}>
+        {children}
+        <Arrow />
+      </Link>
+    );
+  }
   return (
-    <a href={href} className={`ms-pill ${light ? 'ms-pill--light' : ''}`}>
+    <a href={href} className={className}>
       {children}
       <Arrow />
     </a>
+  );
+}
+
+// "Share Your Story" footer, also shown at the bottom of every story page (SpotlightStory.js)
+export function ShareYourStory() {
+  return (
+    <section className="ms-share">
+      <div className="ms-ring ms-ring--left" />
+      <div className="ms-ring ms-ring--right" />
+      <div className="ms-share-grid">
+        <div>
+          <p className="ms-eyebrow">Share your story</p>
+          <h2 className="ms-display ms-share-title">
+            Your journey
+            <br />
+            <em>matters.</em>
+          </h2>
+        </div>
+        <div className="ms-share-copy">
+          <p>
+            Have a story to share? Whether it’s a big achievement or a small moment, your
+            experience can inspire another woman in AI.
+          </p>
+          <a href="https://forms.gle/vA2YxXxbNUvRh45e8" className="ms-pill ms-pill--light" target="_blank" rel="noopener noreferrer">
+            Share Your Story
+          </a>
+        </div>
+        <p className="ms-handwritten ms-share-note">
+          Real Stories
+          <br />
+          Stronger Together
+          <br />
+          Same Purpose
+        </p>
+      </div>
+    </section>
   );
 }
 
@@ -177,7 +232,13 @@ function SpotlightSeries() {
             <p className="ms-info-meta">
               {current.focus} · {current.school}
             </p>
-            <PillButton>Read Her Story</PillButton>
+            {current.slug ? (
+              <PillButton to={`/spotlight/${current.slug}`}>Read Her Story</PillButton>
+            ) : (
+              <span className="ms-pill ms-pill--disabled" aria-disabled="true">
+                Story coming soon
+              </span>
+            )}
           </div>
         </div>
 
@@ -239,37 +300,7 @@ function SpotlightSeries() {
         </div>
       </section>
 
-      {/* ---------- Share your story ---------- */}
-      <section className="ms-share">
-        <div className="ms-ring ms-ring--left" />
-        <div className="ms-ring ms-ring--right" />
-        <div className="ms-share-grid">
-          <div>
-            <p className="ms-eyebrow">Share your story</p>
-            <h2 className="ms-display ms-share-title">
-              Your journey
-              <br />
-              <em>matters.</em>
-            </h2>
-          </div>
-          <div className="ms-share-copy">
-            <p>
-              Have a story to share? Whether it’s a big achievement or a small moment, your
-              experience can inspire another woman in AI.
-            </p>
-            <a href="https://forms.gle/vA2YxXxbNUvRh45e8" className="ms-pill ms-pill--light" target="_blank" rel="noopener noreferrer">
-              Share Your Story
-            </a>
-          </div>
-          <p className="ms-handwritten ms-share-note">
-            Real Stories
-            <br />
-            Stronger Together
-            <br />
-            Same Purpose
-          </p>
-        </div>
-      </section>
+      <ShareYourStory />
     </div>
   );
 }

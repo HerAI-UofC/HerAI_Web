@@ -96,6 +96,12 @@
   background: var(--ms-hero-bg);
 }
 
+.ms-pill--disabled {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+
 /* ---------- Hero / member spotlight ---------- */
 .ms-hero {
   position: relative;

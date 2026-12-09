@@ -16,6 +16,7 @@ import Workshops from "./pages/Workshops";
 import ScrollToTop from "./components/ScrollToTop.js";
 import Profile from "./pages/Profile.js";
 import SpotlightSeries from "./pages/SpotlightSeries.js";
+import SpotlightStory from "./pages/SpotlightStory.js";
 
 function App() {
     return (
@@ -36,6 +37,7 @@ function App() {
                 <Route path="/Questions" Component={Questions} />
                 <Route path="/EventsRevamp" Component={EventsRevamp} />
                 <Route path="/SpotlightSeries" Component={SpotlightSeries} />
+                <Route path="/spotlight/:slug" Component={SpotlightStory} />
             </Routes>
             <Footer />
         </Router>

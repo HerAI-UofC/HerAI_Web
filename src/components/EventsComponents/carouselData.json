@@ -1,4 +1,31 @@
 {
+    "hertech26": {
+    "title": "HER Tech Connect 2026",
+    "date" : "October 2026",
+    "description": "An event catered to women in tech who are looking to network, learn more about the tech industry, and transform their lives.",
+    "slides":[
+        {
+            "src":"/events-imgs/hertech261.webp",
+            "alt":"img1"
+        },
+        {
+            "src":"/events-imgs/hertech262.webp",
+            "alt":"img2"
+        },
+        {
+            "src":"/events-imgs/hertech263.webp",
+            "alt":"img3"
+        },
+        {
+            "src":"/events-imgs/hertech264.webp",
+            "alt":"img3"
+        },
+        {
+            "src":"/events-imgs/hertech265.jpeg",
+            "alt":"img3"
+        }
+        ]
+    },
     "HalloweenWorkshopFall2026":{
         "title": "HerAI - Tricks & Terminals",
         "date": "October 2026",

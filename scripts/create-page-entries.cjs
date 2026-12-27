@@ -7,7 +7,7 @@ const build = path.resolve(__dirname, "../build");
 const template = fs.readFileSync(path.join(build, "index.html"), "utf8");
 const otherRoutes = [
   "/workshops", "/login", "/profile", "/getStarted", "/studyPlan",
-  "/Questions", "/EventsRevamp",
+  "/Questions", "/EventsRevamp", "/SpotlightSeries", "/spotlight/edith-law",
 ];
 
 for (const route of [...Object.keys(publicPages), ...otherRoutes]) {

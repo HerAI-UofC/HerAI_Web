@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.76c7d080.css",
-    "main.js": "/static/js/main.c7b9a529.js",
+    "main.css": "/static/css/main.261efcc0.css",
+    "main.js": "/static/js/main.cd4ea19f.js",
     "static/media/edith-law.png": "/static/media/edith-law.d76b0cb860360a97cb6b.png",
     "static/media/tiffany.webp": "/static/media/tiffany.0ad9f27451d6fdcedf35.webp",
     "static/media/about-ramsha.png": "/static/media/about-ramsha.06738421c3a5e5c5efb1.png",
@@ -39,11 +39,11 @@
     "static/media/about-fatema.jpg": "/static/media/about-fatema.db18ade20b82f1c5ef97.jpg",
     "static/media/hamnah.webp": "/static/media/hamnah.92c1a2df68f9d0df057d.webp",
     "index.html": "/index.html",
-    "main.76c7d080.css.map": "/static/css/main.76c7d080.css.map",
-    "main.c7b9a529.js.map": "/static/js/main.c7b9a529.js.map"
+    "main.261efcc0.css.map": "/static/css/main.261efcc0.css.map",
+    "main.cd4ea19f.js.map": "/static/js/main.cd4ea19f.js.map"
   },
   "entrypoints": [
-    "static/css/main.76c7d080.css",
-    "static/js/main.c7b9a529.js"
+    "static/css/main.261efcc0.css",
+    "static/js/main.cd4ea19f.js"
   ]
 }

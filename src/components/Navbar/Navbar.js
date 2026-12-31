@@ -74,7 +74,7 @@ const Navbar = () => {
                     About
                 </NavLink>
                 
-                <NavLink className={"link"} to="/EventsRevamp">
+                <NavLink className={"link"} to="/events">
                     Events
                 </NavLink>
 
